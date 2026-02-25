@@ -1,0 +1,468 @@
+/* Mac OS X 10.0.4 Icon Styles */
+
+/* Desktop Icon */
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+    padding: 4px;
+    cursor: default;
+    border-radius: 4px;
+}
+
+.desktop-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.desktop-icon.selected {
+    background: var(--desktop-icon-selected);
+}
+
+.desktop-icon .icon-image {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 4px;
+    filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.4));
+}
+
+/* Image-based desktop icons */
+.desktop-icon .icon-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.desktop-icon .icon-label {
+    color: var(--desktop-icon-text);
+    font-size: 11px;
+    text-align: center;
+    text-shadow: 
+        0 1px 2px var(--desktop-icon-shadow),
+        0 0 4px var(--desktop-icon-shadow);
+    word-wrap: break-word;
+    max-width: 72px;
+    line-height: 1.2;
+}
+
+.desktop-icon.selected .icon-label {
+    background: var(--aqua-blue);
+    border-radius: 2px;
+    padding: 1px 4px;
+    text-shadow: none;
+}
+
+/* CSS-based icons */
+
+/* Macintosh HD Icon */
+.icon-harddrive {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        #e0e0e0 0%,
+        #c0c0c0 30%,
+        #a0a0a0 70%,
+        #808080 100%
+    );
+    border-radius: 6px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.icon-harddrive::before {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 4px;
+    background: linear-gradient(to bottom, #666, #444);
+    border-radius: 2px;
+}
+
+.icon-harddrive::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 24px;
+    background: linear-gradient(
+        to bottom,
+        #4a90d9 0%,
+        #2968b8 100%
+    );
+    border-radius: 3px;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Trash Icon */
+.icon-trash {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.icon-trash::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 6px;
+    background: linear-gradient(to bottom, #c0c0c0, #909090);
+    border-radius: 2px 2px 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.icon-trash::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 30px;
+    background: linear-gradient(
+        to bottom,
+        #d0d0d0 0%,
+        #b0b0b0 100%
+    );
+    border-radius: 0 0 4px 4px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Full Trash */
+.icon-trash.full::after {
+    background: linear-gradient(
+        to bottom,
+        #e0d0b0 0%,
+        #c0a080 100%
+    );
+}
+
+/* Finder Icon */
+.icon-finder {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(
+        to bottom,
+        #a8d4ff 0%,
+        #6bb3ff 50%,
+        #4a9eff 100%
+    );
+    border-radius: 10px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Finder face */
+.icon-finder::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background: 
+        /* Eyes */
+        radial-gradient(ellipse 4px 6px at 35% 40%, #333 100%, transparent 100%),
+        radial-gradient(ellipse 4px 6px at 65% 40%, #333 100%, transparent 100%),
+        /* Smile */
+        radial-gradient(ellipse 14px 8px at 50% 60%, transparent 40%, #333 42%, #333 48%, transparent 50%);
+}
+
+.icon-finder::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    height: 50%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.4) 0%,
+        transparent 100%
+    );
+    border-radius: 8px 8px 50% 50%;
+}
+
+/* Folder Icon */
+.icon-folder {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.icon-folder::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 4px;
+    width: 18px;
+    height: 8px;
+    background: linear-gradient(to bottom, #7cb8ff, #4a90d9);
+    border-radius: 3px 3px 0 0;
+}
+
+.icon-folder::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 2px;
+    right: 2px;
+    bottom: 4px;
+    background: linear-gradient(
+        to bottom,
+        #7cb8ff 0%,
+        #4a90d9 50%,
+        #2968b8 100%
+    );
+    border-radius: 0 4px 4px 4px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Document Icon */
+.icon-document {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #f0f0f0 100%
+    );
+    border-radius: 2px;
+    box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.icon-document::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(
+        135deg,
+        #e0e0e0 50%,
+        #c0c0c0 50%
+    );
+}
+
+.icon-document::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 6px;
+    right: 6px;
+    height: 2px;
+    background: #ccc;
+    box-shadow: 
+        0 6px 0 #ccc,
+        0 12px 0 #ccc,
+        0 18px 0 #ccc;
+}
+
+/* Application Icon Base */
+.icon-app {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.icon-app::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    height: 45%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.5) 0%,
+        transparent 100%
+    );
+    border-radius: 8px 8px 50% 50%;
+}
+
+/* TextEdit Icon */
+.icon-textedit {
+    background: linear-gradient(to bottom, #fff8dc, #f0e68c);
+}
+
+/* System Preferences Icon */
+.icon-sysprefs {
+    background: linear-gradient(to bottom, #a0a0a0, #606060);
+}
+
+.icon-sysprefs::before {
+    content: '⚙';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Mail Icon */
+.icon-mail {
+    background: linear-gradient(to bottom, #87ceeb, #4169e1);
+}
+
+.icon-mail::before {
+    content: '✉';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Internet Explorer Icon (yes, it was on early Mac OS X) */
+.icon-ie {
+    background: linear-gradient(to bottom, #4169e1, #000080);
+}
+
+.icon-ie::before {
+    content: 'e';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-style: italic;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Calculator Icon */
+.icon-calculator {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: linear-gradient(
+        to bottom,
+        #e8e8e8 0%,
+        #d0d0d0 50%,
+        #b8b8b8 100%
+    );
+    border-radius: 6px;
+    box-shadow: 
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.icon-calculator::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 12px;
+    background: linear-gradient(
+        to bottom,
+        #1a4a1a 0%,
+        #0d2d0d 100%
+    );
+    border-radius: 2px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.icon-calculator::after {
+    content: '123';
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    font-weight: bold;
+    color: #333;
+    letter-spacing: 1px;
+    font-family: 'Monaco', 'Courier New', monospace;
+}
+
+/* iTunes Icon */
+.icon-itunes {
+    background: linear-gradient(135deg, #9370db, #4b0082);
+}
+
+.icon-itunes::before {
+    content: '♫';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* QuickTime Icon */
+.icon-quicktime {
+    background: linear-gradient(to bottom, #87ceeb, #1e90ff);
+}
+
+.icon-quicktime::before {
+    content: 'Q';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Terminal Icon */
+.icon-terminal {
+    background: linear-gradient(to bottom, #2f4f4f, #000000);
+}
+
+.icon-terminal::before {
+    content: '>_';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-family: monospace;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 4px #00ff00;
+}
+
+/* Generic Application */
+.icon-generic-app {
+    background: linear-gradient(to bottom, #c0c0c0, #808080);
+}
+

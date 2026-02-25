@@ -1,0 +1,912 @@
+/* Mac OS X 10.0.4 Window Styles */
+
+/* Base Window */
+.window {
+    position: absolute;
+    min-width: 200px;
+    min-height: 100px;
+    background: var(--pinstripe-light);
+    border-radius: 5px 5px 0 0;
+    box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.3),
+        0 8px 32px var(--window-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.window.active {
+    box-shadow: 
+        0 0 0 1px rgba(0, 0, 0, 0.4),
+        0 12px 40px var(--window-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Pinstripe Background */
+.window-content {
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            var(--pinstripe-light) 0px,
+            var(--pinstripe-light) 1px,
+            var(--pinstripe-dark) 1px,
+            var(--pinstripe-dark) 2px
+        );
+    min-height: 100px;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Window Title Bar */
+.window-titlebar {
+    height: var(--window-titlebar-height);
+    background: linear-gradient(
+        to bottom,
+        var(--window-titlebar-top) 0%,
+        var(--window-titlebar-bottom) 100%
+    );
+    border-bottom: 1px solid #888888;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    cursor: default;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.window.active .window-titlebar {
+    background: linear-gradient(
+        to bottom,
+        var(--window-titlebar-active-top) 0%,
+        var(--window-titlebar-active-bottom) 100%
+    );
+}
+
+/* Traffic Light Buttons */
+.window-controls {
+    display: flex;
+    gap: 6px;
+    margin-right: 8px;
+}
+
+.window-button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    cursor: default;
+    position: relative;
+    transition: all 0.1s ease;
+}
+
+/* Inactive window buttons */
+.window:not(.active) .window-button {
+    background: var(--button-inactive) !important;
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* Close Button (Red) */
+.window-button.close {
+    background: linear-gradient(
+        to bottom,
+        #ff7a70 0%,
+        var(--button-close) 50%,
+        var(--button-close-dark) 100%
+    );
+}
+
+.window-button.close:hover::after {
+    content: '×';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #4a0000;
+}
+
+/* Minimize Button (Yellow) */
+.window-button.minimize {
+    background: linear-gradient(
+        to bottom,
+        #ffdb4c 0%,
+        var(--button-minimize) 50%,
+        var(--button-minimize-dark) 100%
+    );
+}
+
+.window-button.minimize:hover::after {
+    content: '−';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #995700;
+}
+
+/* Zoom Button (Green) */
+.window-button.zoom {
+    background: linear-gradient(
+        to bottom,
+        #5fcf65 0%,
+        var(--button-zoom) 50%,
+        var(--button-zoom-dark) 100%
+    );
+}
+
+.window-button.zoom:hover::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #004a00;
+}
+
+/* Disabled Zoom Button for Calculator (Grey) */
+.window[data-app="Calculator"] .window-button.zoom {
+    background: linear-gradient(
+        to bottom,
+        #c0c0c0 0%,
+        #a8a8a8 50%,
+        #909090 100%
+    );
+    cursor: default;
+}
+
+.window[data-app="Calculator"] .window-button.zoom:hover::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #666666;
+}
+
+/* FIX: Calculator window content should not clip and should fit content */
+.window[data-app="Calculator"] .window-content {
+    overflow: visible;
+    flex: none;
+}
+
+/* Window Title */
+.window-title {
+    flex: 1;
+    text-align: center;
+    font-size: var(--font-size-normal);
+    font-weight: 600;
+    color: #333333;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.window:not(.active) .window-title {
+    color: #888888;
+}
+
+/* Resize Handles */
+.window-resize-handle {
+    position: absolute;
+    background: transparent;
+}
+
+.window-resize-handle.nw { top: 0; left: 0; width: 8px; height: 8px; cursor: nw-resize; }
+.window-resize-handle.n { top: 0; left: 8px; right: 8px; height: 4px; cursor: n-resize; }
+.window-resize-handle.ne { top: 0; right: 0; width: 8px; height: 8px; cursor: ne-resize; }
+.window-resize-handle.w { top: 8px; left: 0; bottom: 8px; width: 4px; cursor: w-resize; }
+.window-resize-handle.e { top: 8px; right: 0; bottom: 8px; width: 4px; cursor: e-resize; }
+.window-resize-handle.sw { bottom: 0; left: 0; width: 8px; height: 8px; cursor: sw-resize; }
+.window-resize-handle.s { bottom: 0; left: 8px; right: 8px; height: 4px; cursor: s-resize; }
+.window-resize-handle.se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: se-resize; }
+
+/* Corner resize indicator */
+.window-resize-handle.se::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: 
+        linear-gradient(135deg, 
+            transparent 0%, transparent 50%, 
+            #888 50%, #888 55%, 
+            transparent 55%, transparent 60%,
+            #888 60%, #888 65%,
+            transparent 65%, transparent 70%,
+            #888 70%, #888 75%,
+            transparent 75%
+        );
+}
+
+/* Toolbar */
+.window-toolbar {
+    height: 32px;
+    background: linear-gradient(
+        to bottom,
+        #e8e8e8 0%,
+        #d0d0d0 100%
+    );
+    border-bottom: 1px solid #999;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 4px;
+}
+
+.toolbar-button {
+    width: 28px;
+    height: 24px;
+    background: linear-gradient(
+        to bottom,
+        #f8f8f8 0%,
+        #d8d8d8 100%
+    );
+    border: 1px solid #888;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+}
+
+.toolbar-button:hover {
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #e0e0e0 100%
+    );
+}
+
+.toolbar-button:active {
+    background: linear-gradient(
+        to bottom,
+        #d0d0d0 0%,
+        #b8b8b8 100%
+    );
+}
+
+.toolbar-button.disabled {
+    opacity: 0.5;
+}
+
+.toolbar-separator {
+    width: 1px;
+    height: 20px;
+    background: #999;
+    margin: 0 4px;
+}
+
+/* About This Mac Window */
+.about-window {
+    width: 300px;
+}
+
+.about-content {
+    padding: 20px;
+    text-align: center;
+    background: white !important;
+}
+
+.about-logo {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><defs><linearGradient id="aquaGrad" x1="0%25" y1="0%25" x2="0%25" y2="100%25"><stop offset="0%25" style="stop-color:%2387CEEB"/><stop offset="100%25" style="stop-color:%234682B4"/></linearGradient></defs><circle cx="40" cy="40" r="38" fill="url(%23aquaGrad)" stroke="%23369" stroke-width="2"/><path fill="%23fff" d="M52 32c-.2.6-.5 1.1-.8 1.5-.5.7-1 .9-1.4.9-.2 0-.6-.1-1.1-.3-.5-.2-.9-.3-1.2-.3-.4 0-.8.1-1.2.3-.4.2-.8.3-1.1.3-.5 0-.9-.3-1.5-1-.8-1-1.4-2.3-1.4-3.6 0-1.2.3-2.2 1-3 .6-.6 1.3-1 2.1-1 .4 0 .9.1 1.4.4.6.2.9.4 1 .4.2 0 .5-.2 1.1-.4.6-.2 1-.4 1.4-.4 1.1.1 1.9.5 2.5 1.4-1 .6-1.4 1.4-1.4 2.5 0 .9.3 1.6 1 2.2.2.2.5.4.9.6-.1.2-.1.4-.3.5zm-3.8-8.4c0 .7-.2 1.3-.7 1.9-.6.7-1.3 1.1-2.1 1 0-.1 0-.2 0-.2 0-.6.3-1.3.8-1.8.2-.3.6-.6 1-.8.4-.2.8-.3 1.1-.3 0 .1-.1.2-.1.2z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.about-content h1 {
+    font-size: 24px;
+    font-weight: 300;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.about-content .version {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.about-details {
+    text-align: left;
+    font-size: 11px;
+    color: #333;
+    margin-bottom: 16px;
+    padding: 0 20px;
+}
+
+.about-details p {
+    margin-bottom: 4px;
+}
+
+.about-content .copyright {
+    font-size: 10px;
+    color: #999;
+}
+
+/* Alert Dialog */
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-alert);
+}
+
+.alert-dialog {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    min-width: 300px;
+    max-width: 400px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.alert-icon {
+    width: 48px;
+    height: 48px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="%23FFD700" stroke="%23B8860B" stroke-width="2"/><text x="24" y="32" text-anchor="middle" font-size="28" font-weight="bold" fill="%23333">!</text></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.alert-message {
+    font-size: 11px;
+    color: #666;
+}
+
+.alert-buttons {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Aqua Buttons */
+.aqua-button {
+    padding: 4px 16px;
+    min-width: 68px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: default;
+    
+    background: linear-gradient(
+        to bottom,
+        #f8f8f8 0%,
+        #e0e0e0 45%,
+        #d0d0d0 55%,
+        #c8c8c8 100%
+    );
+    border: 1px solid #888;
+    box-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.aqua-button:hover {
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #e8e8e8 45%,
+        #d8d8d8 55%,
+        #d0d0d0 100%
+    );
+}
+
+.aqua-button:active {
+    background: linear-gradient(
+        to bottom,
+        #c0c0c0 0%,
+        #d0d0d0 100%
+    );
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.aqua-button.primary {
+    background: linear-gradient(
+        to bottom,
+        var(--aqua-button-top) 0%,
+        var(--aqua-button-middle) 45%,
+        var(--aqua-button-bottom) 100%
+    );
+    border-color: var(--aqua-blue-dark);
+    color: white;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.3);
+    box-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 var(--aqua-button-glow);
+}
+
+.aqua-button.primary:hover {
+    background: linear-gradient(
+        to bottom,
+        #b8e0ff 0%,
+        #7cc3ff 45%,
+        #5aacff 100%
+    );
+}
+
+/* Pulsing effect for default button */
+.aqua-button.primary.default {
+    animation: aqua-pulse 2s infinite;
+}
+
+@keyframes aqua-pulse {
+    0%, 100% {
+        box-shadow: 
+            0 1px 2px rgba(0, 0, 0, 0.2),
+            inset 0 1px 0 var(--aqua-button-glow),
+            0 0 8px rgba(74, 144, 217, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 1px 2px rgba(0, 0, 0, 0.2),
+            inset 0 1px 0 var(--aqua-button-glow),
+            0 0 16px rgba(74, 144, 217, 0.8);
+    }
+}
+
+/* QuickTime Player 7.6.9 Styles */
+.quicktime-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #f5f5f5;
+}
+
+.quicktime-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 16px;
+    background: #ffffff;
+}
+
+/* Song Info Display */
+.quicktime-info {
+    text-align: center;
+    padding: 12px 0 8px 0;
+}
+
+.quicktime-artist {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 4px;
+    font-weight: normal;
+    letter-spacing: 0.3px;
+}
+
+.quicktime-title {
+    font-size: 13px;
+    color: #333;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+/* Progress Bar Container */
+.quicktime-progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.quicktime-progress-bar {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.quicktime-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: #4a90d9;
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+.quicktime-progress-handle {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #4a90d9;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: left 0.1s linear, opacity 0.2s ease;
+    opacity: 0;
+    z-index: 10;
+}
+
+.quicktime-progress-bar:hover .quicktime-progress-handle,
+.quicktime-progress-bar:active .quicktime-progress-handle,
+.quicktime-progress-handle:hover {
+    opacity: 1;
+}
+
+.quicktime-progress-handle:hover {
+    background: #f0f0f0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.quicktime-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #666;
+    font-family: 'Lucida Grande', 'Helvetica Neue', sans-serif;
+    font-weight: normal;
+}
+
+/* Controls Bar */
+.quicktime-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0 8px 0;
+    border-top: 1px solid #e0e0e0;
+}
+
+.quicktime-controls-left {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.quicktime-btn {
+    width: 30px;
+    height: 26px;
+    background: #f8f8f8;
+    border: 1px solid #d0d0d0;
+    border-radius: 3px;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #333;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+    transition: all 0.1s ease;
+}
+
+.quicktime-btn:hover {
+    background: #ffffff;
+    border-color: #b0b0b0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.quicktime-btn:active {
+    background: #e8e8e8;
+    border-color: #a0a0a0;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.quicktime-btn.play-pause {
+    width: 36px;
+    height: 30px;
+    background: #4a90d9;
+    border: 1px solid #2968b8;
+    color: white;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    font-size: 15px;
+}
+
+.quicktime-btn.play-pause:hover {
+    background: #5aa0e9;
+    border-color: #3a78c8;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.quicktime-btn.play-pause:active {
+    background: #3a80c9;
+    border-color: #1d58a8;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Volume Control */
+.quicktime-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quicktime-volume-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.quicktime-volume-icon {
+    font-size: 13px;
+    color: #666;
+    width: 16px;
+    text-align: center;
+}
+
+.quicktime-volume-slider {
+    width: 70px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.quicktime-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border: 2px solid #4a90d9;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.quicktime-volume-slider::-webkit-slider-thumb:hover {
+    background: #f0f0f0;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.quicktime-volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    border: 2px solid #4a90d9;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.quicktime-volume-slider::-moz-range-thumb:hover {
+    background: #f0f0f0;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.quicktime-volume-slider::-moz-range-track {
+    background: #e0e0e0;
+    height: 4px;
+    border-radius: 2px;
+}
+
+/* TextEdit Content - Override pinstripe background */
+.textedit-content {
+    background: #ffffff !important;
+}
+
+/* Calculator Styles */
+.calculator-container {
+    display: flex;
+    flex-direction: column;
+    background: var(--pinstripe-light);
+    /* FIX: Remove height: 100% to let content determine height */
+}
+
+.calculator-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    background: #ffffff;
+}
+
+/* Calculator Display */
+.calculator-display {
+    width: 100%;
+    height: 50px;
+    background: #f5f5dc;
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 24px;
+    text-align: right;
+    line-height: 34px;
+    color: #000;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Calculator Buttons Grid */
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+/* Calculator Button Base */
+.calculator-btn {
+    height: 36px;
+    border: 1px solid #888;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Lucida Grande', sans-serif;
+    cursor: default;
+    transition: all 0.1s ease;
+    box-shadow: 
+        0 1px 2px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Number Buttons */
+.calculator-btn.number {
+    background: linear-gradient(
+        to bottom,
+        #f8f8f8 0%,
+        #e0e0e0 45%,
+        #d0d0d0 55%,
+        #c8c8c8 100%
+    );
+    color: #000;
+}
+
+.calculator-btn.number:hover {
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #e8e8e8 45%,
+        #d8d8d8 55%,
+        #d0d0d0 100%
+    );
+}
+
+.calculator-btn.number:active {
+    background: linear-gradient(
+        to bottom,
+        #c0c0c0 0%,
+        #d0d0d0 100%
+    );
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Zero button spans 2 columns */
+.calculator-btn.zero {
+    grid-column: span 2;
+}
+
+/* Operator Buttons */
+.calculator-btn.operator {
+    background: linear-gradient(
+        to bottom,
+        #e8e8e8 0%,
+        #d0d0d0 45%,
+        #c0c0c0 55%,
+        #b8b8b8 100%
+    );
+    color: #000;
+}
+
+.calculator-btn.operator:hover {
+    background: linear-gradient(
+        to bottom,
+        #f0f0f0 0%,
+        #d8d8d8 45%,
+        #c8c8c8 55%,
+        #c0c0c0 100%
+    );
+}
+
+.calculator-btn.operator:active {
+    background: linear-gradient(
+        to bottom,
+        #b0b0b0 0%,
+        #c0c0c0 100%
+    );
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Clear Button */
+.calculator-btn.clear {
+    background: linear-gradient(
+        to bottom,
+        #e8e8e8 0%,
+        #d0d0d0 45%,
+        #c0c0c0 55%,
+        #b8b8b8 100%
+    );
+    color: #000;
+}
+
+.calculator-btn.clear:hover {
+    background: linear-gradient(
+        to bottom,
+        #f0f0f0 0%,
+        #d8d8d8 45%,
+        #c8c8c8 55%,
+        #c0c0c0 100%
+    );
+}
+
+.calculator-btn.clear:active {
+    background: linear-gradient(
+        to bottom,
+        #b0b0b0 0%,
+        #c0c0c0 100%
+    );
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Equals Button */
+.calculator-btn.equals {
+    background: linear-gradient(
+        to bottom,
+        #e8e8e8 0%,
+        #d0d0d0 45%,
+        #c0c0c0 55%,
+        #b8b8b8 100%
+    );
+    color: #000;
+}
+
+.calculator-btn.equals:hover {
+    background: linear-gradient(
+        to bottom,
+        #f0f0f0 0%,
+        #d8d8d8 45%,
+        #c8c8c8 55%,
+        #c0c0c0 100%
+    );
+}
+
+.calculator-btn.equals:active {
+    background: linear-gradient(
+        to bottom,
+        #b0b0b0 0%,
+        #c0c0c0 100%
+    );
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+

@@ -1,0 +1,273 @@
+/* Mac OS X 10.0.4 Menu Bar Styles */
+
+#menubar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--menubar-height);
+    z-index: var(--z-menubar);
+    
+    /* Aqua menubar gradient with subtle shine */
+    background: linear-gradient(
+        to bottom,
+        var(--menubar-bg-top) 0%,
+        #f8f8f8 40%,
+        #e8e8e8 50%,
+        var(--menubar-bg-bottom) 100%
+    );
+    
+    border-bottom: 1px solid #999999;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 0 8px;
+}
+
+/* Left side - menus */
+.menubar-left {
+    display: flex;
+    align-items: stretch;
+}
+
+/* Right side - status icons and clock */
+.menubar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Menu Items */
+.menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    cursor: default;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: var(--menubar-active-bg);
+}
+
+.menu-item:hover .menu-title,
+.menu-item.active .menu-title {
+    color: var(--menubar-active-text);
+}
+
+.menu-title {
+    font-size: var(--font-size-normal);
+    font-weight: 600;
+    color: var(--menubar-text);
+}
+
+/* Apple Logo Menu */
+.apple-menu {
+    padding: 0 10px;
+}
+
+.apple-logo {
+    width: 14px;
+    height: 17px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 17"><path fill="%23000000" d="M13.5 12.5c-.3.8-.7 1.5-1.2 2.1-.7.9-1.3 1.2-1.8 1.2-.3 0-.8-.1-1.4-.4-.6-.2-1.1-.4-1.6-.4-.5 0-1 .1-1.5.4-.5.3-1 .4-1.4.4-.6 0-1.2-.4-1.9-1.3C1.5 13 .8 11.3.8 9.5c0-1.5.4-2.8 1.3-3.8.7-.8 1.6-1.2 2.6-1.2.5 0 1.1.2 1.8.5.7.3 1.1.5 1.3.5.2 0 .6-.2 1.4-.5.7-.3 1.3-.5 1.8-.5 1.4.1 2.4.7 3.1 1.8-1.2.8-1.8 1.8-1.8 3.2 0 1.1.4 2 1.2 2.7.3.3.7.6 1.2.8-.1.3-.2.6-.2.8zM10 1.7c0 .9-.3 1.7-.9 2.4-.7.9-1.6 1.4-2.6 1.3 0-.1 0-.2 0-.3 0-.8.3-1.6 1-2.3.3-.4.7-.7 1.2-1 .5-.2 1-.4 1.4-.4 0 .1 0 .2-.1.3z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+.apple-menu:hover .apple-logo,
+.apple-menu.active .apple-logo {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 17"><path fill="%23ffffff" d="M13.5 12.5c-.3.8-.7 1.5-1.2 2.1-.7.9-1.3 1.2-1.8 1.2-.3 0-.8-.1-1.4-.4-.6-.2-1.1-.4-1.6-.4-.5 0-1 .1-1.5.4-.5.3-1 .4-1.4.4-.6 0-1.2-.4-1.9-1.3C1.5 13 .8 11.3.8 9.5c0-1.5.4-2.8 1.3-3.8.7-.8 1.6-1.2 2.6-1.2.5 0 1.1.2 1.8.5.7.3 1.1.5 1.3.5.2 0 .6-.2 1.4-.5.7-.3 1.3-.5 1.8-.5 1.4.1 2.4.7 3.1 1.8-1.2.8-1.8 1.8-1.8 3.2 0 1.1.4 2 1.2 2.7.3.3.7.6 1.2.8-.1.3-.2.6-.2.8zM10 1.7c0 .9-.3 1.7-.9 2.4-.7.9-1.6 1.4-2.6 1.3 0-.1 0-.2 0-.3 0-.8.3-1.6 1-2.3.3-.4.7-.7 1.2-1 .5-.2 1-.4 1.4-.4 0 .1 0 .2-.1.3z"/></svg>');
+}
+
+/* Bold app name */
+.app-menu .menu-title {
+    font-weight: 700;
+}
+
+/* Dropdown Menus */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: var(--menu-bg);
+    border: 1px solid var(--menu-border);
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 4px 12px var(--menu-shadow);
+    padding: 4px 0;
+    display: none;
+    z-index: var(--z-dropdown);
+}
+
+.menu-item.active .dropdown {
+    display: block;
+}
+
+.menu-option {
+    padding: 4px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+    white-space: nowrap;
+}
+
+.menu-option:hover:not(.disabled) {
+    background: var(--menu-item-hover);
+    color: white;
+}
+
+.menu-option:hover:not(.disabled) .shortcut {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.menu-option.disabled {
+    color: #999999;
+}
+
+.menu-option.checked::before {
+    content: '✓';
+    position: absolute;
+    left: 6px;
+}
+
+.separator {
+    height: 1px;
+    background: var(--menu-separator);
+    margin: 4px 0;
+}
+
+.shortcut {
+    color: #666666;
+    font-size: var(--font-size-small);
+    margin-left: 20px;
+}
+
+/* Clock */
+#menubar-clock {
+    font-size: var(--font-size-normal);
+    font-weight: 500;
+    color: var(--menubar-text);
+    padding: 0 4px;
+}
+
+/* Status Icons */
+.status-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.status-icon:hover {
+    opacity: 1;
+}
+
+#volume-icon {
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="%23000" d="M8 2L4 6H1v4h3l4 4V2zM11 5.5v5c1.2-.7 2-2 2-2.5s-.8-1.8-2-2.5z"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+#battery-icon {
+    width: 22px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 16"><rect x="1" y="3" width="18" height="10" rx="1" fill="none" stroke="%23000" stroke-width="1.5"/><rect x="19" y="6" width="2" height="4" rx="0.5" fill="%23000"/><rect x="3" y="5" width="14" height="6" rx="0.5" fill="%23000"/></svg>') no-repeat center;
+    background-size: contain;
+}
+
+/* Volume Popup */
+.volume-popup {
+    position: fixed;
+    z-index: var(--z-dropdown);
+    background: white;
+    border: 1px solid #999;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    min-width: 120px;
+}
+
+.volume-popup-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.volume-icon-display {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.volume-slider-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.volume-slider {
+    width: 100%;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #4a90d9;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    background: #f0f0f0;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border: 2px solid #4a90d9;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    background: #f0f0f0;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.volume-slider::-moz-range-track {
+    background: #e0e0e0;
+    height: 4px;
+    border-radius: 2px;
+}
+
+.volume-value {
+    font-size: 11px;
+    color: #666;
+    font-weight: 500;
+    min-width: 40px;
+    text-align: center;
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mac OS X 10.0.4</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/menubar.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/dock.css">
+    <link rel="stylesheet" href="css/icons.css">
+</head>
+<body>
+    <!-- Mac OS X Desktop -->
+    <div id="macos-desktop">
+        
+        <!-- Apple Menu Bar -->
+        <header id="menubar">
+            <nav class="menubar-left">
+                <div class="menu-item apple-menu" data-menu="apple">
+                    <span class="apple-logo"></span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="about">About This Mac</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="system-prefs">System Preferences...</li>
+                        <li class="menu-option" data-action="dock">Dock</li>
+                        <li class="menu-option" data-action="location">Location</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="recent-items">Recent Items</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="force-quit">Force Quit...</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="sleep">Sleep</li>
+                        <li class="menu-option" data-action="restart">Restart...</li>
+                        <li class="menu-option" data-action="shutdown">Shut Down...</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="logout">Log Out...</li>
+                    </ul>
+                </div>
+                <div class="menu-item app-menu" data-menu="finder">
+                    <span class="menu-title">Finder</span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="about-finder">About Finder</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="preferences">Preferences...</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="empty-trash">Empty Trash...</li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="file">
+                    <span class="menu-title">File</span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="new-finder-window">New Finder Window <span class="shortcut">⌘N</span></li>
+                        <li class="menu-option" data-action="new-folder">New Folder <span class="shortcut">⇧⌘N</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="open">Open <span class="shortcut">⌘O</span></li>
+                        <li class="menu-option" data-action="close-window">Close Window <span class="shortcut">⌘W</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="get-info">Get Info <span class="shortcut">⌘I</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="duplicate">Duplicate <span class="shortcut">⌘D</span></li>
+                        <li class="menu-option" data-action="make-alias">Make Alias <span class="shortcut">⌘L</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="move-to-trash">Move to Trash <span class="shortcut">⌘⌫</span></li>
+                        <li class="menu-option" data-action="eject">Eject <span class="shortcut">⌘E</span></li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="edit">
+                    <span class="menu-title">Edit</span>
+                    <ul class="dropdown">
+                        <li class="menu-option disabled" data-action="undo">Undo <span class="shortcut">⌘Z</span></li>
+                        <li class="menu-option disabled" data-action="redo">Redo <span class="shortcut">⇧⌘Z</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option disabled" data-action="cut">Cut <span class="shortcut">⌘X</span></li>
+                        <li class="menu-option disabled" data-action="copy">Copy <span class="shortcut">⌘C</span></li>
+                        <li class="menu-option disabled" data-action="paste">Paste <span class="shortcut">⌘V</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="select-all">Select All <span class="shortcut">⌘A</span></li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="view">
+                    <span class="menu-title">View</span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="as-icons">as Icons</li>
+                        <li class="menu-option" data-action="as-list">as List</li>
+                        <li class="menu-option checked" data-action="as-columns">as Columns</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="clean-up">Clean Up</li>
+                        <li class="menu-option" data-action="arrange">Arrange</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="hide-toolbar">Hide Toolbar</li>
+                        <li class="menu-option" data-action="customize-toolbar">Customize Toolbar...</li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="go">
+                    <span class="menu-title">Go</span>
+                    <ul class="dropdown">
+                        <li class="menu-option disabled" data-action="back">Back <span class="shortcut">⌘[</span></li>
+                        <li class="menu-option disabled" data-action="forward">Forward <span class="shortcut">⌘]</span></li>
+                        <li class="menu-option" data-action="enclosing-folder">Enclosing Folder <span class="shortcut">⌘↑</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="computer">Computer <span class="shortcut">⇧⌘C</span></li>
+                        <li class="menu-option" data-action="home">Home <span class="shortcut">⇧⌘H</span></li>
+                        <li class="menu-option" data-action="desktop">Desktop</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="applications">Applications</li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="go-to-folder">Go to Folder... <span class="shortcut">⇧⌘G</span></li>
+                        <li class="menu-option" data-action="connect-to-server">Connect to Server... <span class="shortcut">⌘K</span></li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="window">
+                    <span class="menu-title">Window</span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="minimize">Minimize Window <span class="shortcut">⌘M</span></li>
+                        <li class="separator"></li>
+                        <li class="menu-option" data-action="bring-all-to-front">Bring All to Front</li>
+                    </ul>
+                </div>
+                <div class="menu-item" data-menu="help">
+                    <span class="menu-title">Help</span>
+                    <ul class="dropdown">
+                        <li class="menu-option" data-action="mac-help">Mac Help <span class="shortcut">⌘?</span></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="menubar-right">
+                <div class="status-icon" id="volume-icon"></div>
+                <div class="status-icon" id="battery-icon"></div>
+                <div id="menubar-clock"></div>
+            </div>
+        </header>
+
+        <!-- Desktop Area -->
+        <main id="desktop-area">
+            <!-- Desktop Icons Container -->
+            <div id="desktop-icons">
+                <!-- Icons will be added by JavaScript -->
+            </div>
+
+            <!-- Windows Container -->
+            <div id="windows-container">
+                <!-- Windows will be created dynamically -->
+            </div>
+        </main>
+
+        <!-- Dock -->
+        <footer id="dock">
+            <div class="dock-container">
+                <div class="dock-items" id="dock-apps">
+                    <!-- Dock items will be added by JavaScript -->
+                </div>
+                <div class="dock-separator"></div>
+                <div class="dock-items" id="dock-documents">
+                    <!-- Minimized windows and trash go here -->
+                </div>
+            </div>
+            <div class="dock-reflection"></div>
+        </footer>
+
+        <!-- About This Mac Dialog Template -->
+        <template id="about-mac-template">
+            <div class="window about-window" data-window-id="about-mac">
+                <div class="window-titlebar">
+                    <div class="window-controls">
+                        <button class="window-button close"></button>
+                        <button class="window-button minimize"></button>
+                        <button class="window-button zoom"></button>
+                    </div>
+                    <div class="window-title">About This Mac</div>
+                </div>
+                <div class="window-content about-content">
+                    <div class="about-logo"></div>
+                    <h1>Mac OS X</h1>
+                    <p class="version">Version 10.0.4</p>
+                    <div class="about-details">
+                        <p><strong>Processor:</strong> PowerPC G4</p>
+                        <p><strong>Memory:</strong> 256 MB SDRAM</p>
+                        <p><strong>Startup Disk:</strong> Macintosh HD</p>
+                    </div>
+                    <p class="copyright">© Apple Computer, Inc. 2001</p>
+                </div>
+            </div>
+        </template>
+
+        <!-- Alert Dialog Template -->
+        <template id="alert-template">
+            <div class="alert-overlay">
+                <div class="alert-dialog">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <h2 class="alert-title"></h2>
+                        <p class="alert-message"></p>
+                    </div>
+                    <div class="alert-buttons">
+                        <button class="aqua-button cancel">Cancel</button>
+                        <button class="aqua-button primary">OK</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/filesystem.js"></script>
+    <script src="js/windowManager.js"></script>
+    <script src="js/menubar.js"></script>
+    <script src="js/dock.js"></script>
+    <script src="js/finder.js"></script>
+    <script src="js/quicktime.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/apps.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

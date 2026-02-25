@@ -1,0 +1,90 @@
+/* Mac OS X 10.0.4 Aqua Design Tokens */
+
+:root {
+    /* Aqua Blue Colors */
+    --aqua-blue-light: #7cb8ff;
+    --aqua-blue: #4a90d9;
+    --aqua-blue-dark: #2968b8;
+    --aqua-blue-deep: #1d4f91;
+    
+    /* Window Chrome Colors */
+    --window-titlebar-top: #e8e8e8;
+    --window-titlebar-bottom: #c8c8c8;
+    --window-titlebar-active-top: #f0f0f0;
+    --window-titlebar-active-bottom: #d0d0d0;
+    --window-border: #888888;
+    --window-shadow: rgba(0, 0, 0, 0.5);
+    
+    /* Traffic Light Button Colors */
+    --button-close: #ff5f57;
+    --button-close-dark: #e33e32;
+    --button-minimize: #febc2e;
+    --button-minimize-dark: #e09e00;
+    --button-zoom: #28c840;
+    --button-zoom-dark: #14a828;
+    --button-inactive: #c0c0c0;
+    
+    /* Menu Bar Colors */
+    --menubar-bg-top: #ffffff;
+    --menubar-bg-bottom: #d4d4d4;
+    --menubar-text: #000000;
+    --menubar-active-bg: var(--aqua-blue);
+    --menubar-active-text: #ffffff;
+    
+    /* Dropdown Menu Colors */
+    --menu-bg: #ffffff;
+    --menu-border: #999999;
+    --menu-shadow: rgba(0, 0, 0, 0.3);
+    --menu-item-hover: var(--aqua-blue);
+    --menu-separator: #c0c0c0;
+    
+    /* Dock Colors */
+    --dock-bg-top: rgba(255, 255, 255, 0.4);
+    --dock-bg-bottom: rgba(255, 255, 255, 0.1);
+    --dock-border: rgba(255, 255, 255, 0.5);
+    --dock-reflection: rgba(255, 255, 255, 0.2);
+    
+    /* Desktop Colors */
+    --desktop-icon-text: #ffffff;
+    --desktop-icon-shadow: rgba(0, 0, 0, 0.8);
+    --desktop-icon-selected: rgba(74, 144, 217, 0.7);
+    
+    /* Finder Colors */
+    --finder-sidebar-bg: #d4dbe4;
+    --finder-content-bg: #ffffff;
+    --finder-toolbar-bg: linear-gradient(to bottom, #e8e8e8, #c8c8c8);
+    
+    /* Pinstripe Pattern */
+    --pinstripe-light: #ffffff;
+    --pinstripe-dark: #f0f0f0;
+    
+    /* Aqua Button Gradient */
+    --aqua-button-top: #a8d4ff;
+    --aqua-button-middle: #6bb3ff;
+    --aqua-button-bottom: #4a9eff;
+    --aqua-button-glow: rgba(255, 255, 255, 0.6);
+    
+    /* Typography */
+    --font-system: 'Lucida Grande', 'Lucida Sans Unicode', 'Geneva', sans-serif;
+    --font-size-small: 10px;
+    --font-size-normal: 12px;
+    --font-size-large: 13px;
+    --font-size-title: 14px;
+    
+    /* Spacing */
+    --menubar-height: 22px;
+    --dock-height: 64px;
+    --dock-icon-size: 64px;
+    --dock-magnified-size: 80px;
+    --window-titlebar-height: 22px;
+    
+    /* Z-Index Layers */
+    --z-desktop: 1;
+    --z-desktop-icons: 10;
+    --z-windows: 100;
+    --z-dock: 1000;
+    --z-menubar: 2000;
+    --z-dropdown: 2500;
+    --z-alert: 3000;
+}
+
